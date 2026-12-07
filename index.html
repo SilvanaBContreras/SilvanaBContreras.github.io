@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Silvana Contreras, portfolio</title>
+<meta name="claude:search" content="Portfolio personal de una especialista en data mining y comunicadora. Presenta un perfil y siete trabajos de ciencia de datos con gráficos, videos y enlaces a informes y repositorios. Diseño editorial tipo revista, con franjas marrón oscuro, rosa y crema, y tipografía serif de titulares.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Red+Hat+Mono:wght@400;500&family=Libre+Caslon+Text:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* VOICE personal y senior: una revista de cultura que publica el perfil de una autora
+   IDEA un índice de revista: la franja de tapa lleva el nombre y el sumario de los siete trabajos
+   PICTURE el sumario en la tapa y, en cada trabajo, su lámina (gráfico, miniatura o cifra)
+   COLOUR marrón 463F3A como superficie y tinta, crema F4F3EE de fondo, rosa E0AFA0 para lo que importa, 8A817C y BCB8B1 en filetes y datos
+   TYPE Libre Caslon Display para nombre, títulos y cifras; Libre Caslon Text para leer; Red Hat Mono para datos y enlaces
+   LAYOUT laptop: tapa en dos columnas (nombre, sumario); trabajos texto e imagen alternados. Teléfono: todo en una columna */
+:root{color-scheme:light;--brown:#463f3a;--taupe:#8a817c;--stone:#bcb8b1;--cream:#f4f3ee;--pink:#e0afa0;--paper:#fff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--cream);color:var(--brown);font:17px/1.6 "Libre Caslon Text",Georgia,serif;overflow-x:clip}
+a{color:inherit}
+img{max-width:100%;height:auto;display:block}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(36px,5vw,80px) max(5vw,16px)}
+.disp{font-family:"Libre Caslon Display",Georgia,serif;font-weight:400;letter-spacing:-.01em;line-height:1.05}
+.mono{font-family:"Red Hat Mono",ui-monospace,monospace}
+
+/* tapa */
+.nomb{background:var(--pink);color:var(--brown);padding-block:clamp(28px,4vw,56px)}
+.nomb .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px 48px}
+.nombre{font-size:clamp(44px,6.5vw,88px);margin:0;line-height:1}
+.titulos{margin:0;font-size:15px;line-height:1.7}
+.titulos b{font-weight:500}
+.tapa{background:var(--brown);color:var(--cream)}
+.tapa .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:clamp(24px,5vw,80px);align-items:start}
+.tapa h2{font-size:clamp(36px,4.2vw,56px);margin:0;color:var(--pink)}
+.sumario ol{list-style:none;margin:0;padding:0;border-top:1px solid color-mix(in srgb,var(--stone) 45%,transparent)}
+.sumario li{border-bottom:1px solid color-mix(in srgb,var(--stone) 45%,transparent)}
+.sumario a{display:grid;grid-template-columns:3.4em minmax(0,1fr);align-items:baseline;gap:12px;padding:11px 0;text-decoration:none}
+.sumario .y{font:400 14px "Red Hat Mono",monospace;color:var(--stone)}
+.sumario .t{font:400 clamp(21px,2.1vw,27px)/1.15 "Libre Caslon Display",Georgia,serif;transition:color .2s,transform .2s}
+.sumario a:hover .t,.sumario a:focus-visible .t{color:var(--pink);transform:translateX(6px)}
+
+/* perfil */
+.perfil .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:start}
+.perfil p{margin:0 0 1.1em;max-width:62ch}
+.perfil p a{text-decoration-color:var(--pink);text-decoration-thickness:2px;text-underline-offset:3px}
+.lema{background:var(--pink);color:var(--brown);padding:clamp(24px,3vw,40px)}
+.lema blockquote{margin:0;font:400 clamp(30px,3.4vw,44px)/1.08 "Libre Caslon Display",Georgia,serif}
+.lema p{margin:22px 0 0;font-size:17px}
+.enlaces{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:26px;font:500 15px "Red Hat Mono",monospace}
+.enlaces a{text-decoration:none;border-bottom:2px solid var(--brown);padding-bottom:2px}
+.enlaces a:hover{border-color:var(--pink)}
+.enlaces .pend{color:var(--taupe);border-bottom:2px dotted var(--stone);padding-bottom:2px}
+
+/* trabajos */
+.seccion{display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-bottom:2px solid var(--brown);padding-bottom:12px;margin-bottom:8px}
+.seccion h2{font-size:clamp(36px,4.4vw,56px);margin:0}
+.seccion span{font:400 15px "Red Hat Mono",monospace;color:var(--taupe)}
+.obra{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(28px,4.5vw,72px);padding:clamp(40px,5vw,72px) 0;border-bottom:1px solid var(--stone);align-items:start}
+.obra:last-child{border-bottom:0}
+.obra.solo{grid-template-columns:minmax(0,1fr)}
+.solo .texto{max-width:780px}
+.obra.flip .texto{order:2}
+.anio{font:400 15px "Red Hat Mono",monospace;color:var(--taupe);margin:0 0 10px}
+.obra h3{font-size:clamp(34px,4vw,52px);margin:0;text-wrap:balance}
+.desc{font:500 15px/1.5 "Red Hat Mono",monospace;margin:14px 0 22px;color:var(--brown)}
+.obra p{margin:0 0 1em;max-width:62ch}
+.destacado{display:inline-block;background:var(--pink);padding:6px 12px;font:500 15px/1.5 "Red Hat Mono",monospace;margin:0 0 18px}
+.con{font-size:15px;font-style:italic;color:var(--taupe)}
+.links{display:flex;flex-wrap:wrap;gap:10px 20px;margin:22px 0 0;padding:0;list-style:none;font:500 15px "Red Hat Mono",monospace}
+.links a{text-decoration:none;border-bottom:2px solid currentColor;padding-bottom:2px}
+.links a:hover{border-color:var(--pink)}
+.links .sec a{border-bottom-width:1px;color:var(--taupe);border-color:var(--stone)}
+.relato{font-style:italic;font-size:16px;line-height:1.55;border-left:3px solid var(--pink);padding:2px 0 2px 14px;margin:6px 0 0;max-width:58ch}
+.aviso{font-size:15px;line-height:1.5;border-left:3px solid var(--pink);padding:2px 0 2px 14px;margin:16px 0 0;max-width:56ch}
+.lamina{background:var(--paper);padding:clamp(12px,1.6vw,22px);box-shadow:0 1px 0 var(--stone)}
+.lamina figcaption{font:400 14px/1.5 "Red Hat Mono",monospace;color:var(--taupe);margin-top:10px}
+figure{margin:0}
+.cifra{background:var(--pink);padding:clamp(28px,4vw,56px);display:grid;gap:8px;align-content:center;min-height:100%}
+.cifra .n{font:400 clamp(96px,14vw,190px)/.9 "Libre Caslon Display",Georgia,serif}
+.cifra .l{font:500 16px/1.5 "Red Hat Mono",monospace;max-width:28ch}
+.cifra ul{list-style:none;margin:18px 0 0;padding:16px 0 0;border-top:1px solid var(--brown);font-size:16px;columns:2 14ch;column-gap:24px}
+.cifra li{break-inside:avoid;padding:2px 0}
+.videos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.vid{text-decoration:none;display:block}
+.vid img{aspect-ratio:16/9;object-fit:cover;width:100%;transition:transform .25s}
+.vid:hover img{transform:scale(1.02)}
+.vid span{display:block;font:500 14px/1.45 "Red Hat Mono",monospace;margin-top:10px}
+.mini{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:center;margin-top:18px;text-decoration:none}
+.mini span{font:500 14px/1.45 "Red Hat Mono",monospace;border-bottom:2px solid currentColor;justify-self:start}
+
+/* banda oscura dentro de trabajos */
+.oscura{background:var(--brown);color:var(--cream)}
+.oscura .obra{border:0}
+.oscura .anio,.oscura .con{color:var(--stone)}
+.oscura .desc{color:var(--cream)}
+.oscura .links .sec a{color:var(--stone)}
+.oscura .vid span{color:var(--cream)}
+
+/* pie */
+.pie{background:var(--brown);color:var(--cream);border-top:1px solid color-mix(in srgb,var(--stone) 35%,transparent)}
+.pie .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:20px}
+.pie .disp{font-size:clamp(32px,4vw,48px);margin:0}
+.pie .enlaces{margin:0}
+.pie .enlaces a{border-color:var(--pink)}
+.pie .enlaces .pend{color:var(--stone)}
+a:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+
+@media(max-width:860px){
+.tapa .wrap,.perfil .wrap,.obra{grid-template-columns:minmax(0,1fr)}
+.nombre{font-size:clamp(40px,11vw,64px)}
+.obra.flip .texto{order:0}
+}
+@media(max-width:520px){
+.videos{grid-template-columns:minmax(0,1fr)}
+.mini{grid-template-columns:110px minmax(0,1fr)}
+.cifra ul{columns:1}
+}
+@media(prefers-reduced-motion:no-preference){
+.nombre,.titulos{animation:sube .9s cubic-bezier(.2,.7,.2,1) both}
+.titulos{animation-delay:.15s}
+.sumario li{animation:sube .7s cubic-bezier(.2,.7,.2,1) both}
+.sumario li:nth-child(2){animation-delay:.06s}.sumario li:nth-child(3){animation-delay:.12s}.sumario li:nth-child(4){animation-delay:.18s}.sumario li:nth-child(5){animation-delay:.24s}.sumario li:nth-child(6){animation-delay:.3s}.sumario li:nth-child(7){animation-delay:.36s}
+@keyframes sube{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="band nomb">
+    <div class="wrap">
+      <h1 class="disp nombre">Silvana Contreras</h1>
+      <p class="titulos mono"><b>Especialista en Data Mining</b> (Exactas, UBA)<br><b>Licenciada en Ciencias de la Comunicación</b> (UBA)</p>
+    </div>
+  </div>
+  <nav class="band tapa sumario" aria-label="Portfolio">
+    <div class="wrap">
+      <h2 class="disp">Portfolio</h2>
+      <ol>
+        <li><a href="#senales"><span class="y">2025</span><span class="t">Señales tempranas</span></a></li>
+        <li><a href="#lwr"><span class="y">2026</span><span class="t">The long and winding road</span></a></li>
+        <li><a href="#come"><span class="y">2026</span><span class="t">Come together</span></a></li>
+        <li><a href="#avisos"><span class="y">2025</span><span class="t">Avisos desclasificados</span></a></li>
+        <li><a href="#capitanes"><span class="y">2025</span><span class="t">Capitanes, marineros y náufragos</span></a></li>
+        <li><a href="#viejo"><span class="y">2026</span><span class="t">Cuando lo viejo no funciona</span></a></li>
+        <li><a href="#cargo"><span class="y">2026</span><span class="t">¿Quién está a cargo?</span></a></li>
+      </ol>
+    </div>
+  </nav>
+</header>
+
+<section class="band perfil" aria-label="Perfil">
+  <div class="wrap">
+    <div>
+      <p>Integro el <a href="https://www.liaa.dc.uba.ar/equipo/">LIAA</a>, Laboratorio de Inteligencia Artificial Aplicada (Exactas, UBA), donde formo parte del equipo organizador de la primera <a href="https://www.liaa.dc.uba.ar/proyecto/olimpiada-argentina-de-inteligencia-artificial/">Olimpíada Argentina de Inteligencia Artificial</a>. Con su director, Diego Fernández Slezak, escribo <a href="https://poleaia.substack.com">POLEA</a>, un blog de divulgación sobre inteligencia artificial. Soy <a href="https://datamininguba.com.ar/datamining/docentes/">docente</a> de Data Mining en Economía y Finanzas, la materia de Gustavo Denicolay en la Maestría en Data Mining de Exactas/UBA, donde impulso el eje de storytelling para ciencia de datos.</p>
+      <p>Durante más de veinte años trabajé en comunicación y marketing de industrias creativas. Fui Senior Marketing Manager en Sony Music Argentina, donde gerencié proyectos de Mercedes Sosa, Soda Stereo y Los Fabulosos Cadillacs en plena transición de la industria al formato digital. Después fundé QECL, mi consultora de comunicación y gestión cultural, con la que trabajé para la música y la gastronomía argentina. La tecnología fue una constante en ese recorrido. Cuando la inteligencia artificial empezó a multiplicarse como etiqueta quise ver qué había detrás: me especialicé en ciencia de datos e IA en la maestría de Exactas/UBA.</p>
+    </div>
+    <div class="lema">
+      <blockquote>Pienso como data scientist y respiro como comunicadora.</blockquote>
+      <p>Escribo código y también historias que hacen memorables los proyectos. El mejor análisis no sirve de nada si no provoca un cambio, una decisión o una conversación.</p>
+      <div class="enlaces">
+        <a href="https://www.linkedin.com/in/silvanacontrerasok/">LinkedIn</a>
+        <a href="https://drive.google.com/file/d/1xF-RsnUdJnAymfS2P5OVpRBWcACQBfMF/view?usp=sharing">Currículum</a>
+        <a href="https://github.com/SilvanaBContreras">GitHub</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main>
+<section class="band" style="padding-bottom:0" aria-label="Trabajos">
+  <div class="wrap">
+
+    <article class="obra" id="senales">
+      <div class="texto">
+        <p class="anio">2025</p>
+        <h3 class="disp">Señales tempranas</h3>
+        <p class="desc">Predicción de la deserción universitaria con machine learning</p>
+        <p>Comparación de modelos de machine learning para anticipar el abandono durante el primer año, sobre 57.510 registros de estudiantes. El hallazgo se repite en todos los modelos: el rendimiento académico temprano anticipa la deserción mucho mejor que las variables sociodemográficas. Es una base para diseñar un sistema de alerta temprana, que requiere actualización con datos de cada institución.</p>
+        <p class="con">Con Daniela Carbonell y Christian Lombardo.</p>
+        <ul class="links">
+          <li><a href="https://github.com/SilvanaBContreras/desercion_universitaria_machine_learning/blob/main/AA_informe_desercion_universitaria.pdf">Informe completo</a></li>
+          <li class="sec"><a href="https://github.com/SilvanaBContreras/desercion_universitaria_machine_learning">Código en GitHub</a></li>
+        </ul>
+      </div>
+      <figure class="lamina"><img src="img/grafico_senales_tempranas.png" alt="Con dos categorías el mejor modelo detecta al 91,8% de los estudiantes que abandonan. Con tres categorías y un modelo de boosting, al 93,2%: 155 estudiantes más." width="1360" height="536" loading="lazy"></figure>
+    </article>
+
+    <article class="obra flip" id="lwr">
+      <div class="texto">
+        <p class="anio">2026</p>
+        <h3 class="disp">The long and winding road</h3>
+        <p class="desc">Series temporales de 1.252 artistas musicales</p>
+        <p>Panel de 49 meses construido a partir de la API de Chartmetric. Los datos reales exigieron decisiones de criterio en cada etapa: tratar los picos espurios de la fuente, imputar los faltantes y seleccionar las variables con cobertura suficiente para sostener series confiables. Al normalizar trayectorias de escalas muy distintas identifiqué perfiles de crecimiento estables. El 73% de los artistas de mayor crecimiento muestra un pico temprano seguido de enfriamiento.</p>
+        <ul class="links">
+          <li><a href="https://drive.google.com/file/d/1OdB5OBmASdvtanI9GPIAdDv2CjuhTmk_/view?usp=sharing">Presentación</a></li>
+          <li class="sec"><a href="https://github.com/SilvanaBContreras/long_and_winding_road_trayectorias_artistas_metricas">Código en GitHub</a></li>
+        </ul>
+        <p class="aviso">La presentación tiene muchas animaciones y videos. Para verla completa hay que descargarla: la vista previa muestra las diapositivas sin movimiento.</p>
+      </div>
+      <figure class="lamina"><img src="img/grafico_lwr_perfiles_intensidad.png" alt="Cuánto crece cada artista: tres perfiles de intensidad a lo largo de 49 meses." width="1600" height="900" loading="lazy"></figure>
+    </article>
+
+    <article class="obra" id="come">
+      <div class="texto">
+        <p class="anio">2026</p>
+        <h3 class="disp">Come together</h3>
+        <p class="desc">Métricas digitales y actividad en vivo de 7.000 artistas</p>
+        <p class="destacado">Trabajo final de la Especialización en Explotación de Datos y Descubrimiento del Conocimiento (Exactas, UBA). Calificación: 10.</p>
+        <p>¿Cuánto dicen el streaming y las redes sociales de un artista sobre la cantidad de conciertos que da? Para responderlo construí un dataset propio de 7.000 artistas, que integra la API de Chartmetric, Make Music Equal y los registros de conciertos de 2024 y 2025. Cuatro de cada diez artistas no tenían conciertos registrados. Para distinguir la inactividad real de la falta de cobertura, crucé sus nombres con MusicBrainz y Wikidata, con puntaje de coincidencia y revisión manual. Así recuperé 860 ceros reales. El modelo final predice un 20% mejor que la referencia. Las redes sociales son la dimensión que más pesa, pero ninguna alcanza por sí sola. Como anticipa el título, la señal emerge cuando las piezas se juntan.</p>
+        <ul class="links">
+          <li><a href="https://drive.google.com/file/d/1r9x85ekM14tuIc7q9n9PdiCurB9r1wXf/view?usp=drive_link">Informe completo</a></li>
+          <li class="sec"><a href="https://github.com/SilvanaBContreras/come_together_metricas_artistas_musica">Código en GitHub</a></li>
+        </ul>
+      </div>
+      <figure class="lamina"><img src="img/grafico_come_together_gain_top20.png" alt="Composición del peso del modelo por dimensión: redes sociales 29%, playlists 27%, streaming 15%, metadata 11%, ratios 10%, YouTube 8%, con las 20 variables principales." width="1600" height="1578" loading="lazy"></figure>
+    </article>
+
+    <article class="obra solo" id="avisos">
+      <div class="texto">
+        <p class="anio">2025</p>
+        <h3 class="disp">Avisos desclasificados</h3>
+        <p class="desc">Predicción de precios de propiedades en CABA</p>
+        <p>Predicción del precio de venta de casas, departamentos y cocheras en la Ciudad de Buenos Aires, a partir de más de 100.000 avisos de Properati. La clave estuvo en revisar los datos antes de modelar. Coordenadas con latitud y longitud invertidas, superficies con ceros de más, precios en distintas monedas, ambientes que no coincidían con la descripción y barrios faltantes o mal asignados: cada error pedía su propio diagnóstico y su regla de corrección. Con tres modelos segmentados obtuve el noveno puesto entre 80 participantes en una competencia de Kaggle.</p>
+        <ul class="links">
+          <li><a href="https://github.com/SilvanaBContreras/prediccion_propiedades_caba">Código en GitHub</a></li>
+        </ul>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="band oscura" aria-label="Capitanes, marineros y náufragos">
+  <div class="wrap">
+    <article class="obra" id="capitanes">
+      <div class="texto">
+        <p class="anio">2025</p>
+        <h3 class="disp">Capitanes, marineros y náufragos</h3>
+        <p class="desc">Predicción y perfiles de bajas de clientes bancarios</p>
+        <p>Sobre un panel real y anonimizado de 4,9 millones de registros de clientes premium de un banco, abordé la pérdida de clientes desde dos ángulos. Para anticiparla, detecté variables que se rompían en meses puntuales, construí atributos que siguen la evolución de cada cliente y entrené ensambles validados en el tiempo. El modelo obtuvo el cuarto puesto entre 80 participantes. Aplicado a una campaña de retención daría una ganancia estimada de 410 millones de pesos. Para entenderla, agrupé a quienes ya se habían ido en tres perfiles, cada uno con su propuesta de retención. Lo presenté en un relato pensado para una dirección comercial sin formación técnica.</p>
+        <p class="relato">En el primer video el modelo se arma como un menú, probando un ingrediente por vez. El segundo se apoya en la regata Sydney-Hobart de 1998: después de la tormenta los organizadores no suspendieron la carrera, estudiaron qué había pasado.</p>
+        <ul class="links">
+          <li class="sec"><a href="https://github.com/SilvanaBContreras/prediccion_bajas_clientes_bancarios">Código en GitHub</a></li>
+        </ul>
+      </div>
+      <div class="videos">
+        <a class="vid" href="https://youtu.be/TA2vhRA_cMY"><img src="img/miniatura_capitanes_video_churn.jpg" alt="Silvana Contreras presenta el modelo de attrition" width="1280" height="720" loading="lazy"><span>Un menú es más que la suma de los platos individuales. Predicción de churn (video, 5 min)</span></a>
+        <a class="vid" href="https://youtu.be/JtgwtCmxHS4"><img src="img/miniatura_capitanes_video_perfiles.jpg" alt="Silvana Contreras presenta el análisis de perfiles de clientes que dieron de baja su paquete premium" width="1280" height="720" loading="lazy"><span>Antes de la tormenta. Perfiles de clientes que abandonan (video, 5 min)</span></a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0" aria-label="Más trabajos">
+  <div class="wrap">
+    <article class="obra flip" id="viejo">
+      <div class="texto">
+        <p class="anio">2026</p>
+        <h3 class="disp">Cuando lo viejo no funciona</h3>
+        <p class="desc">Reanálisis bayesiano de modelos de detección de fraude</p>
+        <p>Una campaña masiva de phishing por SMS cambió el comportamiento del fraude en un banco y dejó en duda a los cinco modelos de detección en uso. El reanálisis estimó el desempeño de cada modelo junto con su incertidumbre, en lugar de compararlos por un único número. El modelo en producción había dejado de funcionar porque dependía de una señal que la campaña volvió inútil. La recomendación fue otro modelo, que lo supera en el 100% de las simulaciones, acompañado de un plan de monitoreo y reentrenamiento. El caso usa datos simulados y se presentó como una auditoría externa ante un comité de riesgo.</p>
+        <p class="con">Con Lucas Chicco, Ramiro Santamaría y Sofía Scaiano.</p>
+        <ul class="links">
+          <li><a href="https://t.ly/xHrXy">Presentación</a></li>
+          <li class="sec"><a href="https://github.com/SilvanaBContreras/reanalisis_bayesiano_fraude">Código en GitHub</a></li>
+        </ul>
+      </div>
+      <figure class="lamina"><img src="img/grafico_viejo_trayectoria_mensual.png" alt="Desempeño mensual de cinco modelos de detección de fraude: el que funcionaba mejor cae después del cambio de régimen y termina último." width="1600" height="925" loading="lazy"></figure>
+    </article>
+
+    <article class="obra" id="cargo">
+      <div class="texto">
+        <p class="anio">2026</p>
+        <h3 class="disp">¿Quién está a cargo?</h3>
+        <p class="desc">Pérdida de agencia en el uso cotidiano de la inteligencia artificial</p>
+        <p>La pérdida de agencia frente a la inteligencia artificial es una de las preguntas sociales del momento. En este video presento y discuto un estudio reciente que la mide en 1,5 millones de conversaciones reales con un asistente de IA (Sharma et al., 2026): en qué situaciones una conversación puede debilitar el criterio propio de las personas, cómo se detectan esos patrones y qué límites tiene la medición. Entre sus hallazgos, las conversaciones más problemáticas son también las que mejor califican los usuarios.</p>
+        <p class="relato">El video abre con una escena dramatizada antes de entrar en el estudio.</p>
+        <a class="mini" href="https://youtu.be/gwBnLlZmyTM"><img src="img/miniatura_quien_esta_al_mando.jpg" alt="Portada de la presentación" width="1280" height="720" loading="lazy"><span>Video, 18 min</span></a>
+      </div>
+      <figure class="lamina"><img src="img/grafico_quien_esta_al_mando_dominios.png" alt="Tasas de pérdida de agencia por dominio: las más altas están en relaciones y estilo de vida, sociedad y cultura, y salud." width="940" height="530" loading="lazy"><figcaption>Fuente: Sharma et al. (2026).</figcaption></figure>
+    </article>
+  </div>
+</section>
+</main>
+
+<footer class="band pie">
+  <div class="wrap">
+    <p class="disp">Silvana Contreras</p>
+    <div class="enlaces">
+      <a href="https://www.linkedin.com/in/silvanacontrerasok/">LinkedIn</a>
+      <a href="https://drive.google.com/file/d/1xF-RsnUdJnAymfS2P5OVpRBWcACQBfMF/view?usp=sharing">Currículum</a>
+      <a href="https://github.com/SilvanaBContreras">GitHub</a>
+      <a href="https://poleaia.substack.com">POLEA</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
