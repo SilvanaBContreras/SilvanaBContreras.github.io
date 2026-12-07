@@ -37,9 +37,11 @@ img{max-width:100%;height:auto;display:block}
 .tapa h2{font-size:clamp(36px,4.2vw,56px);margin:0;color:var(--pink)}
 .sumario ol{list-style:none;margin:0;padding:0;border-top:1px solid color-mix(in srgb,var(--stone) 45%,transparent)}
 .sumario li{border-bottom:1px solid color-mix(in srgb,var(--stone) 45%,transparent)}
-.sumario a{display:grid;grid-template-columns:3.4em minmax(0,1fr);align-items:baseline;gap:12px;padding:11px 0;text-decoration:none}
+.sumario a{display:grid;grid-template-columns:3.4em minmax(0,1fr);align-items:baseline;gap:12px;padding:12px 0;text-decoration:none}
 .sumario .y{font:400 14px "Red Hat Mono",monospace;color:var(--stone)}
 .sumario .t{font:400 clamp(21px,2.1vw,27px)/1.15 "Libre Caslon Display",Georgia,serif;transition:color .2s,transform .2s}
+.sumario .tt{display:grid;gap:3px}
+.sumario .s{font:400 14px/1.4 "Red Hat Mono",monospace;color:var(--stone)}
 .sumario a:hover .t,.sumario a:focus-visible .t{color:var(--pink);transform:translateX(6px)}
 
 /* perfil */
@@ -157,13 +159,13 @@ a:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
     <div class="wrap">
       <h2 class="disp">Portfolio</h2>
       <ol>
-        <li><a href="#polea"><span class="y">2026</span><span class="t">POLEA, divulgación sobre IA</span></a></li>
-        <li><a href="#senales"><span class="y">2025</span><span class="t">Señales tempranas</span></a></li>
-        <li><a href="#lwr"><span class="y">2026</span><span class="t">The long and winding road</span></a></li>
-        <li><a href="#come"><span class="y">2026</span><span class="t">Come together</span></a></li>
-        <li><a href="#avisos"><span class="y">2025</span><span class="t">Avisos desclasificados</span></a></li>
-        <li><a href="#capitanes"><span class="y">2025</span><span class="t">Capitanes, marineros y náufragos</span></a></li>
-        <li><a href="#viejo"><span class="y">2026</span><span class="t">Cuando lo viejo no funciona</span></a></li>
+        <li><a href="#polea"><span class="y">2026</span><span class="tt"><span class="t">POLEA</span><span class="s">Blog de divulgación sobre inteligencia artificial</span></span></a></li>
+        <li><a href="#senales"><span class="y">2025</span><span class="tt"><span class="t">Señales tempranas</span><span class="s">Predicción de la deserción universitaria con machine learning</span></span></a></li>
+        <li><a href="#lwr"><span class="y">2026</span><span class="tt"><span class="t">The long and winding road</span><span class="s">Series temporales de 1.252 artistas musicales</span></span></a></li>
+        <li><a href="#come"><span class="y">2026</span><span class="tt"><span class="t">Come together</span><span class="s">Métricas digitales y actividad en vivo de 7.000 artistas</span></span></a></li>
+        <li><a href="#avisos"><span class="y">2025</span><span class="tt"><span class="t">Avisos desclasificados</span><span class="s">Predicción de precios de propiedades en CABA</span></span></a></li>
+        <li><a href="#capitanes"><span class="y">2025</span><span class="tt"><span class="t">Capitanes, marineros y náufragos</span><span class="s">Predicción y perfiles de bajas de clientes bancarios</span></span></a></li>
+        <li><a href="#viejo"><span class="y">2026</span><span class="tt"><span class="t">Cuando lo viejo no funciona</span><span class="s">Reanálisis bayesiano de modelos de detección de fraude</span></span></a></li>
       </ol>
     </div>
   </nav>
