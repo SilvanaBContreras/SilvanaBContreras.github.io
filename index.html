@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Silvana Contreras, portfolio</title>
-<meta name="claude:search" content="Portfolio personal de una especialista en data mining y comunicadora. Presenta un perfil y siete trabajos de ciencia de datos con gráficos, videos y enlaces a informes y repositorios. Diseño editorial tipo revista, con franjas marrón oscuro, rosa y crema, y tipografía serif de titulares.">
+<meta name="claude:search" content="Portfolio personal de una especialista en data mining y comunicadora. Presenta un perfil, tres artículos de un blog de divulgación sobre IA y seis trabajos de ciencia de datos con gráficos, videos y enlaces a informes y repositorios. Diseño editorial tipo revista, con franjas marrón oscuro, rosa y crema, y tipografía serif de titulares.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Red+Hat+Mono:wght@400;500&family=Libre+Caslon+Text:ital@0;1&display=swap" rel="stylesheet">
@@ -53,6 +53,23 @@ img{max-width:100%;height:auto;display:block}
 .enlaces a{text-decoration:none;border-bottom:2px solid var(--brown);padding-bottom:2px}
 .enlaces a:hover{border-color:var(--pink)}
 .enlaces .pend{color:var(--taupe);border-bottom:2px dotted var(--stone);padding-bottom:2px}
+
+/* polea */
+.polea{border-top:2px solid var(--brown);padding-top:clamp(28px,3vw,44px)}
+.polea-cab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:clamp(24px,5vw,80px);align-items:baseline;margin-bottom:clamp(24px,3vw,40px)}
+.polea-cab h2{font-size:clamp(40px,4.6vw,60px);margin:0}
+.polea-cab p{margin:0;max-width:62ch}
+.polea-cab p a{font:500 15px "Red Hat Mono",monospace;text-decoration:none;border-bottom:2px solid var(--brown);padding-bottom:2px;white-space:nowrap}
+.polea-cab p a:hover{border-color:var(--pink)}
+.notas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);list-style:none;margin:0;padding:0}
+.nota a{text-decoration:none;display:block}
+.nota img{width:100%;aspect-ratio:2/1;object-fit:cover;transition:transform .25s}
+.nota a:hover img{transform:scale(1.02)}
+.nota h3{font:400 clamp(23px,2.2vw,28px)/1.12 "Libre Caslon Display",Georgia,serif;margin:16px 0 8px;text-wrap:balance}
+.nota a:hover h3{text-decoration:underline;text-decoration-color:var(--pink);text-decoration-thickness:2px}
+.nota p{margin:0;font-size:16px;line-height:1.5}
+.nota .fecha{font:400 14px "Red Hat Mono",monospace;color:var(--taupe);margin-top:10px}
+.nota .extra{font:500 14px/1.45 "Red Hat Mono",monospace;margin-top:12px;display:inline-block;border-bottom:2px solid currentColor}
 
 /* trabajos */
 .seccion{display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-bottom:2px solid var(--brown);padding-bottom:12px;margin-bottom:8px}
@@ -109,7 +126,7 @@ figure{margin:0}
 a:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
 
 @media(max-width:860px){
-.tapa .wrap,.perfil .wrap,.obra{grid-template-columns:minmax(0,1fr)}
+.tapa .wrap,.perfil .wrap,.obra,.polea-cab,.notas{grid-template-columns:minmax(0,1fr)}
 .nombre{font-size:clamp(40px,11vw,64px)}
 .obra.flip .texto{order:0}
 }
@@ -140,13 +157,13 @@ a:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
     <div class="wrap">
       <h2 class="disp">Portfolio</h2>
       <ol>
+        <li><a href="#polea"><span class="y">2026</span><span class="t">POLEA, divulgación sobre IA</span></a></li>
         <li><a href="#senales"><span class="y">2025</span><span class="t">Señales tempranas</span></a></li>
         <li><a href="#lwr"><span class="y">2026</span><span class="t">The long and winding road</span></a></li>
         <li><a href="#come"><span class="y">2026</span><span class="t">Come together</span></a></li>
         <li><a href="#avisos"><span class="y">2025</span><span class="t">Avisos desclasificados</span></a></li>
         <li><a href="#capitanes"><span class="y">2025</span><span class="t">Capitanes, marineros y náufragos</span></a></li>
         <li><a href="#viejo"><span class="y">2026</span><span class="t">Cuando lo viejo no funciona</span></a></li>
-        <li><a href="#cargo"><span class="y">2026</span><span class="t">¿Quién está a cargo?</span></a></li>
       </ol>
     </div>
   </nav>
@@ -167,6 +184,20 @@ a:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
         <a href="https://github.com/SilvanaBContreras">GitHub</a>
       </div>
     </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0;padding-bottom:0" aria-labelledby="polea">
+  <div class="wrap polea">
+    <div class="polea-cab">
+      <h2 id="polea" class="disp">POLEA</h2>
+      <p>El blog de divulgación sobre inteligencia artificial que escribo con Diego Fernández Slezak. <a href="https://poleaia.substack.com">Ir a todos los artículos</a></p>
+    </div>
+    <ul class="notas">
+      <li class="nota"><a href="https://poleaia.substack.com/p/traducir-el-mundo-la-historia-dorada"><img src="img/polea_traducir_el_mundo.jpg" alt="" width="900" height="446" loading="lazy"><h3>Traducir el mundo: la historia dorada de la IA</h3><p>Una vuelta completa por la historia más luminosa de la IA. De la criptografía de posguerra al celular que traduce carteles y conversaciones en tiempo real.</p><p class="fecha">Agosto de 2026</p></a></li>
+      <li class="nota"><a href="https://poleaia.substack.com/p/para-todo-lo-demas-existe-la-ia"><img src="img/polea_para_todo_lo_demas.jpg" alt="" width="900" height="445" loading="lazy"><h3>Para todo lo demás, existe la IA</h3><p>La autonomía humana no tiene precio. 1 de cada 50 conversaciones con chatbots muestra indicios de erosión en cómo percibimos, valoramos y actuamos.</p><p class="fecha">Mayo de 2026</p></a><a class="extra" href="https://youtu.be/gwBnLlZmyTM">El mismo estudio, en video (18 min)</a></li>
+      <li class="nota"><a href="https://poleaia.substack.com/p/si-la-ia-redacta-tu-paper-quien-esta"><img src="img/polea_si_la_ia_redacta.jpg" alt="" width="900" height="445" loading="lazy"><h3>Si la IA redacta tu paper ¿quién está pensando?</h3><p>Durante siglos, escribir fue una forma de pensar. Los LLMs producen papers y libros plausibles a velocidades imposibles. ¿El tiempo que ahorramos escribiendo es pensamiento que perdemos?</p><p class="fecha">Mayo de 2026</p></a></li>
+    </ul>
   </div>
 </section>
 
@@ -269,18 +300,6 @@ a:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
         </ul>
       </div>
       <figure class="lamina"><img src="img/grafico_viejo_trayectoria_mensual.png" alt="Desempeño mensual de cinco modelos de detección de fraude: el que funcionaba mejor cae después del cambio de régimen y termina último." width="1600" height="925" loading="lazy"></figure>
-    </article>
-
-    <article class="obra" id="cargo">
-      <div class="texto">
-        <p class="anio">2026</p>
-        <h3 class="disp">¿Quién está a cargo?</h3>
-        <p class="desc">Pérdida de agencia en el uso cotidiano de la inteligencia artificial</p>
-        <p>La pérdida de agencia frente a la inteligencia artificial es una de las preguntas sociales del momento. En este video presento y discuto un estudio reciente que la mide en 1,5 millones de conversaciones reales con un asistente de IA (Sharma et al., 2026): en qué situaciones una conversación puede debilitar el criterio propio de las personas, cómo se detectan esos patrones y qué límites tiene la medición. Entre sus hallazgos, las conversaciones más problemáticas son también las que mejor califican los usuarios.</p>
-        <p class="relato">El video abre con una escena dramatizada antes de entrar en el estudio.</p>
-        <a class="mini" href="https://youtu.be/gwBnLlZmyTM"><img src="img/miniatura_quien_esta_al_mando.jpg" alt="Portada de la presentación" width="1280" height="720" loading="lazy"><span>Video, 18 min</span></a>
-      </div>
-      <figure class="lamina"><img src="img/grafico_quien_esta_al_mando_dominios.png" alt="Tasas de pérdida de agencia por dominio: las más altas están en relaciones y estilo de vida, sociedad y cultura, y salud." width="940" height="530" loading="lazy"><figcaption>Fuente: Sharma et al. (2026).</figcaption></figure>
     </article>
   </div>
 </section>
